@@ -1009,7 +1009,7 @@
       const userSnap = await getDoc(doc(db, "users", uid));
       const userData = userSnap.exists() ? userSnap.data() : null;
 
-      const postsQ = query(collection(db, "posts"), where("uploaderUid", "==", uid), orderBy("createdAt", "desc"));
+      const postsQ = query(collection(db, "posts"), where("uploaderUid", "==", uid));
       const postsSnap = await getDocs(postsQ);
       const posts = [];
       let totalLikes = 0;
@@ -1017,6 +1017,13 @@
         const data = d.data();
         posts.push({ id: d.id, ...data });
         totalLikes += (data.likes || 0);
+      });
+      // نرتب النتائج يدوياً بالتاريخ (الأحدث أولاً) بدل استخدام orderBy،
+      // عشان ما نحتاج نسوي "composite index" بفايربيس
+      posts.sort((a, b)=>{
+        const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+        const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+        return tb - ta;
       });
 
       const fallbackName = posts[0]?.uploaderName || 'مستخدم';
