@@ -75,7 +75,7 @@
   .lantern:nth-child(3){ animation-delay:1.2s; }
   @keyframes bob{ 0%,100%{ transform:translateY(0px) rotate(-2deg); } 50%{ transform:translateY(-12px) rotate(2deg); } }
 
-  .brand-title{ font-size:56px; font-weight:800; letter-spacing:2px; z-index:1;
+  .brand-title{ font-size:56px; font-weight:800; z-index:1;
     background: linear-gradient(135deg, var(--text), var(--accent));
     -webkit-background-clip:text; background-clip:text; color:transparent;
     opacity:0; animation: rise .8s ease forwards .3s; }
@@ -267,9 +267,10 @@
 /* ---------------- constants ---------------- */
 const AVATARS = ['🌙','⭐','☕','🏮','🐪','🌵','📖','🕌','🔥','🌊','🍃','✨'];
 const COLORS = ['#E8A34C','#F0876B','#4FC3C7','#6FCF97','#B18CD9','#E6B84F'];
-const ONLINE_WINDOW = 12000; // ms - considered online if heartbeat within this window
-const HEARTBEAT_MS = 4000;
-const POLL_MS = 1500;
+const ONLINE_WINDOW = 7000; // ms - considered online if heartbeat within this window
+const HEARTBEAT_MS = 2500;
+const POLL_MS = 1000;
+const MSG_POLL_MS = 800;
 
 let me = null; // {id, name, avatar, color}
 let selectedAvatar = AVATARS[0];
@@ -343,7 +344,7 @@ async function enterApp(){
   await refreshUsers();
   setInterval(heartbeat, HEARTBEAT_MS);
   setInterval(refreshUsers, POLL_MS);
-  setInterval(()=>{ if(activePeerId) refreshMessages(); }, POLL_MS);
+  setInterval(()=>{ if(activePeerId) refreshMessages(); }, MSG_POLL_MS);
 }
 
 /* ---------------- storage helpers ---------------- */
@@ -427,6 +428,8 @@ async function openChat(peerId){
   document.getElementById('chAvatar').style.background = u.color;
   document.getElementById('chName').textContent = u.name;
   clearReply();
+  lastRenderedCount = -1;
+  document.getElementById('messages').innerHTML = '';
   await refreshUsers();
   await refreshMessages();
   document.getElementById('sidebar').classList.remove('show');
