@@ -357,6 +357,76 @@
   }
   #toast.show{ transform:translateX(-50%) translateY(0); }
 
+  #notifBadge{
+    position:absolute; top:2px; right:10px; min-width:15px; height:15px; border-radius:20px;
+    background:var(--danger); color:#fff; font-size:9.5px; font-weight:800; display:flex;
+    align-items:center; justify-content:center; padding:0 4px; font-family:'Cairo',sans-serif;
+  }
+
+  /* ===== صفحة الإشعارات والرسائل ===== */
+  #notifFull{ position:fixed; inset:0; z-index:90; background:var(--bg); display:none; flex-direction:column; }
+  #notifFull.show{ display:flex; }
+  .nf-top{ display:flex; align-items:center; gap:12px; padding:16px 18px 0; flex-shrink:0; }
+  .nf-back{ background:none; border:none; color:var(--gold-light); cursor:pointer; display:flex; }
+  .nf-back svg{ width:20px; height:20px; }
+  .nf-top .nf-title{ font-family:'Cairo',sans-serif; font-weight:800; font-size:15px; }
+  .nf-tabs{ display:flex; gap:6px; padding:14px 18px 12px; border-bottom:1px solid var(--line); flex-shrink:0; }
+  .nf-tab{
+    flex:1; text-align:center; padding:9px; border-radius:10px; border:1px solid var(--line); background:var(--bg-soft);
+    color:var(--muted); font-family:'Cairo',sans-serif; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .nf-tab.active{ background:linear-gradient(90deg, var(--gold-light), var(--gold)); color:#1a1406; border-color:transparent; }
+  #nfList{ flex:1; overflow-y:auto; padding:6px 14px 20px; }
+  .nf-empty{ text-align:center; color:var(--muted); font-size:13px; padding:40px 10px; }
+
+  .avatar-wrap{ position:relative; width:44px; height:44px; flex-shrink:0; }
+  .avatar-wrap img{ width:44px; height:44px; border-radius:50%; object-fit:cover; background:var(--bg-soft); }
+  .online-dot{
+    position:absolute; bottom:0; left:0; width:11px; height:11px; border-radius:50%;
+    background:#3ecf6e; border:2px solid var(--bg); display:none;
+  }
+  .online-dot.on{ display:block; }
+
+  .nf-row{
+    display:flex; align-items:center; gap:12px; padding:12px 6px; border-bottom:1px solid var(--line); cursor:pointer;
+  }
+  .nf-row.unread{ background:rgba(201,162,39,0.06); border-radius:10px; }
+  .nf-row .nf-text{ flex:1; min-width:0; }
+  .nf-row .nf-text b{ font-family:'Cairo',sans-serif; font-weight:700; font-size:13.5px; color:var(--cream); }
+  .nf-row .nf-text span{ display:block; font-size:12.5px; color:var(--muted); margin-top:2px; }
+  .nf-row .nf-time{ font-size:10.5px; color:var(--muted); flex-shrink:0; align-self:flex-start; margin-top:2px; }
+  .nf-row .nf-thumb{ width:38px; height:38px; border-radius:6px; object-fit:cover; flex-shrink:0; }
+  .nf-msg-btn{
+    background:var(--bg-soft); border:1px solid var(--gold); color:var(--gold-light); border-radius:16px;
+    padding:6px 12px; font-family:'Cairo',sans-serif; font-weight:700; font-size:11.5px; cursor:pointer; flex-shrink:0;
+  }
+
+  /* ===== المحادثة ===== */
+  #chatView{ position:fixed; inset:0; z-index:95; background:var(--bg); display:none; flex-direction:column; }
+  #chatView.show{ display:flex; }
+  .chat-top{ display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid var(--line); flex-shrink:0; }
+  .chat-top .avatar-wrap{ width:38px; height:38px; }
+  .chat-top .avatar-wrap img{ width:38px; height:38px; }
+  .chat-top .chat-name{ font-family:'Cairo',sans-serif; font-weight:800; font-size:14.5px; }
+  .chat-top .chat-status{ font-size:11px; color:var(--muted); }
+  #chatMessages{ flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .msg-bubble{ max-width:75%; padding:10px 13px; border-radius:16px; font-size:13.5px; line-height:1.6; word-break:break-word; }
+  .msg-mine{ align-self:flex-end; background:linear-gradient(90deg, var(--gold-light), var(--gold)); color:#1a1406; border-bottom-left-radius:4px; }
+  .msg-theirs{ align-self:flex-start; background:var(--surface); border:1px solid var(--line); color:var(--cream); border-bottom-right-radius:4px; }
+  .msg-time{ font-size:9.5px; opacity:0.6; margin-top:4px; }
+  .chat-compose{ display:flex; align-items:center; gap:10px; padding:12px 16px; border-top:1px solid var(--line); background:var(--surface); flex-shrink:0; }
+  .chat-compose input{
+    flex:1; background:var(--bg-soft); border:1px solid var(--line); border-radius:20px; padding:11px 14px;
+    color:var(--cream); font-size:13.5px; outline:none; font-family:'Tajawal',sans-serif;
+  }
+  .chat-compose input:focus{ border-color:var(--gold); }
+  .chat-compose button{
+    background:linear-gradient(90deg, var(--gold-light), var(--gold)); color:#1a1406; border:none; border-radius:50%;
+    width:38px; height:38px; flex-shrink:0; display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .chat-compose button svg{ width:16px; height:16px; }
+  #chatEmpty{ text-align:center; color:var(--muted); font-size:13px; margin:auto; }
+
   @media (min-width:640px){ .slide img.mainimg{ max-width:480px; margin:0 auto; } }
 </style>
 </head>
@@ -386,6 +456,11 @@
   <button class="tb-item active" id="tb-home">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
     الرئيسية
+  </button>
+  <button class="tb-item" id="tb-notif" style="position:relative;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    <span id="notifBadge" style="display:none;"></span>
+    التنبيهات
   </button>
   <button id="tb-add">
     <svg viewBox="0 0 24 24" fill="none" stroke="#1a1406" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -488,6 +563,38 @@
   </div>
 </div>
 
+<!-- صفحة الإشعارات والرسائل -->
+<div id="notifFull">
+  <div class="nf-top">
+    <button class="nf-back" id="nfBackBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+    <div class="nf-title">الإشعارات</div>
+  </div>
+  <div class="nf-tabs">
+    <div class="nf-tab active" id="tabAlerts">التنبيهات</div>
+    <div class="nf-tab" id="tabMessages">الرسائل</div>
+  </div>
+  <div id="nfList"></div>
+</div>
+
+<!-- المحادثة -->
+<div id="chatView">
+  <div class="chat-top">
+    <button class="nf-back" id="chatBackBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+    <div class="avatar-wrap"><img id="chatAvatar" src=""><span class="online-dot" id="chatOnlineDot"></span></div>
+    <div>
+      <div class="chat-name" id="chatName"></div>
+      <div class="chat-status" id="chatStatus"></div>
+    </div>
+  </div>
+  <div id="chatMessages"><div id="chatEmpty">ابدأ محادثتك الآن ✦</div></div>
+  <div class="chat-compose">
+    <input type="text" id="chatInput" placeholder="اكتب رسالة..." maxlength="500">
+    <button id="chatSendBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a1406" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+    </button>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
@@ -587,9 +694,17 @@
           await setDoc(doc(db, "users", user.uid), {
             name: user.displayName || '',
             photo: user.photoURL || '',
+            online: true,
+            lastSeen: window.__lamha.serverTimestamp(),
             updatedAt: window.__lamha.serverTimestamp()
           }, { merge:true });
         }catch(err){ console.error(err); }
+        startPresence();
+        listenUnreadBadge();
+      }else{
+        stopPresence();
+        if(unsubBadge){ unsubBadge(); unsubBadge = null; }
+        document.getElementById('notifBadge').style.display = 'none';
       }
       afterAuthReady();
     });
@@ -753,7 +868,7 @@
           <div class="time">${timeAgo(p.createdAt)}</div>
         </div>
         <div class="rail">
-          <button class="like-btn ${liked ? 'liked' : ''}" data-id="${p.id}">
+          <button class="like-btn ${liked ? 'liked' : ''}" data-id="${p.id}" data-owner="${p.uploaderUid || ''}">
             <div class="icon-circle">${heartIcon(liked)}</div>
             <div class="count">${p.likes || 0}</div>
           </button>
@@ -792,6 +907,7 @@
 
   async function handleLike(btn){
     const id = btn.dataset.id;
+    const ownerUid = btn.dataset.owner;
     if(likedIds.has(id) || !window.__lamha) return;
     const { db, doc, updateDoc, increment } = window.__lamha;
     likedIds.add(id);
@@ -802,6 +918,9 @@
     btn.querySelector('.icon-circle').innerHTML = heartIcon(true);
     try{ await updateDoc(doc(db, "posts", id), { likes: increment(1) }); }
     catch(err){ console.error(err); }
+    if(currentUser && ownerUid && ownerUid !== currentUser.uid){
+      sendNotification(ownerUid, { type:'like', fromUid: currentUser.uid, fromName: currentUser.displayName || 'مستخدم', fromPhoto: currentUser.photoURL || '', postId: id });
+    }
   }
 
   async function deletePost(id){
@@ -1064,6 +1183,18 @@
         btn.addEventListener('click', ()=> toggleFollow(uid, btn));
         pfActions.appendChild(btn);
 
+        const msgBtn = document.createElement('button');
+        msgBtn.className = 'pf-signout-btn';
+        msgBtn.style.borderColor = 'var(--gold)';
+        msgBtn.style.color = 'var(--gold-light)';
+        msgBtn.style.marginRight = '8px';
+        msgBtn.textContent = 'المراسلة';
+        msgBtn.addEventListener('click', ()=>{
+          profileFull.classList.remove('show');
+          openChat(uid, pfName.textContent, pfImg.src);
+        });
+        pfActions.appendChild(msgBtn);
+
         pfFollowBadge.style.display = 'flex';
         pfFollowBadge.textContent = isFollowing ? '✓' : '+';
         pfFollowBadge.className = 'pf-follow-badge' + (isFollowing ? ' following' : '');
@@ -1139,12 +1270,304 @@
         pfFollowBadge.classList.add('following');
         pfFollowersCount.textContent = (parseInt(pfFollowersCount.textContent)||0) + 1;
         showToast('تمت المتابعة ✦');
+        sendNotification(targetUid, { type:'follow', fromUid: currentUser.uid, fromName: currentUser.displayName || 'مستخدم', fromPhoto: currentUser.photoURL || '' });
       }
     }catch(err){
       console.error(err);
       showToast('تعذر تنفيذ المتابعة — تحقق من قواعد Firestore');
     }
   }
+
+  /* ---------------- الحضور (متصل الآن) ---------------- */
+  let presenceInterval = null;
+  function startPresence(){
+    if(presenceInterval) return;
+    presenceInterval = setInterval(async ()=>{
+      if(!currentUser || !window.__lamha) return;
+      const { db, doc, setDoc, serverTimestamp } = window.__lamha;
+      try{ await setDoc(doc(db, "users", currentUser.uid), { online:true, lastSeen: serverTimestamp() }, { merge:true }); }
+      catch(err){}
+    }, 25000);
+  }
+  function stopPresence(){
+    if(presenceInterval){ clearInterval(presenceInterval); presenceInterval = null; }
+  }
+  window.addEventListener('pagehide', ()=>{
+    if(currentUser && window.__lamha){
+      const { db, doc, setDoc } = window.__lamha;
+      try{ setDoc(doc(db, "users", currentUser.uid), { online:false }, { merge:true }); }catch(err){}
+    }
+  });
+
+  /* ---------------- الإشعارات ---------------- */
+  const notifFull = document.getElementById('notifFull');
+  const nfBackBtn = document.getElementById('nfBackBtn');
+  const tabAlerts = document.getElementById('tabAlerts');
+  const tabMessages = document.getElementById('tabMessages');
+  const nfList = document.getElementById('nfList');
+  const notifBadge = document.getElementById('notifBadge');
+  const tbNotif = document.getElementById('tb-notif');
+  let unsubBadge = null;
+  let unsubNfList = null;
+  let activeNfTab = 'alerts';
+
+  async function sendNotification(toUid, data){
+    if(!window.__lamha || !toUid) return;
+    const { db, collection, addDoc, serverTimestamp } = window.__lamha;
+    try{
+      await addDoc(collection(db, "users", toUid, "notifications"), {
+        ...data, read:false, createdAt: serverTimestamp()
+      });
+    }catch(err){ console.error(err); }
+  }
+
+  function listenUnreadBadge(){
+    if(!currentUser) return;
+    const { db, collection, query, where, onSnapshot } = window.__lamha;
+    if(unsubBadge) unsubBadge();
+    const q = query(collection(db, "users", currentUser.uid, "notifications"), where("read", "==", false));
+    unsubBadge = onSnapshot(q, (snap)=>{
+      const n = snap.size;
+      notifBadge.textContent = n > 9 ? '9+' : String(n);
+      notifBadge.style.display = n > 0 ? 'flex' : 'none';
+    }, (err)=> console.error(err));
+  }
+
+  tbNotif.addEventListener('click', ()=>{
+    if(!currentUser){ showToast('سجّل دخولك بجوجل عشان تشوف الإشعارات'); profileOverlay.classList.add('show'); return; }
+    notifFull.classList.add('show');
+    switchNfTab('alerts');
+  });
+  nfBackBtn.addEventListener('click', ()=>{
+    notifFull.classList.remove('show');
+    if(unsubNfList){ unsubNfList(); unsubNfList = null; }
+  });
+  tabAlerts.addEventListener('click', ()=> switchNfTab('alerts'));
+  tabMessages.addEventListener('click', ()=> switchNfTab('messages'));
+
+  function switchNfTab(tab){
+    activeNfTab = tab;
+    tabAlerts.classList.toggle('active', tab === 'alerts');
+    tabMessages.classList.toggle('active', tab === 'messages');
+    if(tab === 'alerts') loadAlerts(); else loadConversations();
+  }
+
+  async function loadAlerts(){
+    if(unsubNfList){ unsubNfList(); unsubNfList = null; }
+    nfList.innerHTML = '<div class="nf-empty">جاري التحميل...</div>';
+    const { db, collection, query, orderBy, limit, onSnapshot, getDocs, doc, updateDoc, writeBatch } = window.__lamha;
+    const qRef = query(collection(db, "users", currentUser.uid, "notifications"), orderBy("createdAt", "desc"), limit(60));
+    unsubNfList = onSnapshot(qRef, async (snap)=>{
+      const items = [];
+      snap.forEach(d=> items.push({ id:d.id, ...d.data() }));
+      if(items.length === 0){ nfList.innerHTML = '<div class="nf-empty">لا توجد تنبيهات بعد</div>'; return; }
+
+      const uniqueUids = [...new Set(items.map(i=> i.fromUid).filter(Boolean))];
+      const onlineMap = await fetchOnlineMap(uniqueUids);
+
+      nfList.innerHTML = items.map(n=> renderAlertRow(n, onlineMap[n.fromUid])).join('');
+      nfList.querySelectorAll('.nf-row').forEach(row=>{
+        row.addEventListener('click', ()=> handleAlertClick(row.dataset));
+      });
+      nfList.querySelectorAll('.nf-msg-btn').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          e.stopPropagation();
+          openChat(btn.dataset.uid, btn.dataset.name, btn.dataset.photo);
+        });
+      });
+
+      // علّم الكل كمقروء
+      const unread = items.filter(i=> !i.read);
+      if(unread.length){
+        try{
+          const batch = writeBatch(db);
+          unread.forEach(i=> batch.update(doc(db, "users", currentUser.uid, "notifications", i.id), { read:true }));
+          await batch.commit();
+        }catch(err){ console.error(err); }
+      }
+    }, (err)=>{ console.error(err); nfList.innerHTML = '<div class="nf-empty">تعذر تحميل التنبيهات</div>'; });
+  }
+
+  async function fetchOnlineMap(uids){
+    const map = {};
+    if(!uids.length || !window.__lamha) return map;
+    const { db, doc, getDoc } = window.__lamha;
+    await Promise.all(uids.map(async uid=>{
+      try{
+        const s = await getDoc(doc(db, "users", uid));
+        map[uid] = s.exists() ? !!s.data().online : false;
+      }catch(err){ map[uid] = false; }
+    }));
+    return map;
+  }
+
+  function renderAlertRow(n, online){
+    let text = '';
+    let showMsgBtn = false;
+    if(n.type === 'like'){ text = 'أعجب بمنشورك'; }
+    else if(n.type === 'follow'){ text = 'بدأ متابعتك'; showMsgBtn = true; }
+    else if(n.type === 'message'){ text = escapeHtml(n.text || ''); }
+    return `
+      <div class="nf-row ${n.read ? '' : 'unread'}" data-type="${n.type}" data-uid="${n.fromUid || ''}" data-name="${escapeHtml(n.fromName||'')}" data-photo="${n.fromPhoto||''}" data-post="${n.postId||''}">
+        <div class="avatar-wrap">
+          <img src="${n.fromPhoto || ''}">
+          <span class="online-dot ${online ? 'on' : ''}"></span>
+        </div>
+        <div class="nf-text">
+          <b>${escapeHtml(n.fromName || 'مستخدم')}</b>
+          <span>${text}</span>
+        </div>
+        <div class="nf-time">${timeAgo(n.createdAt)}</div>
+        ${showMsgBtn ? `<button class="nf-msg-btn" data-uid="${n.fromUid}" data-name="${escapeHtml(n.fromName||'')}" data-photo="${n.fromPhoto||''}">المراسلة</button>` : ''}
+      </div>
+    `;
+  }
+
+  function handleAlertClick(ds){
+    if(ds.type === 'like' && ds.post){
+      notifFull.classList.remove('show');
+      if(unsubNfList){ unsubNfList(); unsubNfList = null; }
+      openSinglePost(ds.post, false);
+    }else if(ds.type === 'follow' && ds.uid){
+      notifFull.classList.remove('show');
+      if(unsubNfList){ unsubNfList(); unsubNfList = null; }
+      openProfile(ds.uid);
+    }else if(ds.type === 'message' && ds.uid){
+      openChat(ds.uid, ds.name, ds.photo);
+    }
+  }
+
+  /* ---------------- قائمة المحادثات ---------------- */
+  function convIdFor(a, b){ return [a, b].sort().join('_'); }
+
+  async function loadConversations(){
+    if(unsubNfList){ unsubNfList(); unsubNfList = null; }
+    nfList.innerHTML = '<div class="nf-empty">جاري التحميل...</div>';
+    const { db, collection, query, where, onSnapshot } = window.__lamha;
+    const qRef = query(collection(db, "conversations"), where("participants", "array-contains", currentUser.uid));
+    unsubNfList = onSnapshot(qRef, async (snap)=>{
+      const convs = [];
+      snap.forEach(d=> convs.push({ id:d.id, ...d.data() }));
+      if(convs.length === 0){ nfList.innerHTML = '<div class="nf-empty">لا توجد محادثات بعد</div>'; return; }
+      convs.sort((a,b)=>{
+        const ta = a.updatedAt?.toMillis ? a.updatedAt.toMillis() : 0;
+        const tb = b.updatedAt?.toMillis ? b.updatedAt.toMillis() : 0;
+        return tb - ta;
+      });
+      const otherUids = convs.map(c=> (c.participants || []).find(p=> p !== currentUser.uid)).filter(Boolean);
+      const onlineMap = await fetchOnlineMap([...new Set(otherUids)]);
+
+      nfList.innerHTML = convs.map(c=>{
+        const otherUid = (c.participants || []).find(p=> p !== currentUser.uid);
+        const meta = c.meta?.[otherUid] || {};
+        return `
+          <div class="nf-row" data-uid="${otherUid}" data-name="${escapeHtml(meta.name||'')}" data-photo="${meta.photo||''}">
+            <div class="avatar-wrap">
+              <img src="${meta.photo || ''}">
+              <span class="online-dot ${onlineMap[otherUid] ? 'on' : ''}"></span>
+            </div>
+            <div class="nf-text">
+              <b>${escapeHtml(meta.name || 'مستخدم')}</b>
+              <span>${escapeHtml(c.lastMessage || '')}</span>
+            </div>
+            <div class="nf-time">${timeAgo(c.updatedAt)}</div>
+          </div>
+        `;
+      }).join('');
+      nfList.querySelectorAll('.nf-row').forEach(row=>{
+        row.addEventListener('click', ()=> openChat(row.dataset.uid, row.dataset.name, row.dataset.photo));
+      });
+    }, (err)=>{ console.error(err); nfList.innerHTML = '<div class="nf-empty">تعذر تحميل المحادثات</div>'; });
+  }
+
+  /* ---------------- المحادثة (Chat) ---------------- */
+  const chatView = document.getElementById('chatView');
+  const chatBackBtn = document.getElementById('chatBackBtn');
+  const chatAvatar = document.getElementById('chatAvatar');
+  const chatOnlineDot = document.getElementById('chatOnlineDot');
+  const chatName = document.getElementById('chatName');
+  const chatStatus = document.getElementById('chatStatus');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+  const chatSendBtn = document.getElementById('chatSendBtn');
+  let currentChatUid = null;
+  let unsubChatMessages = null;
+  let unsubChatPresence = null;
+
+  async function openChat(otherUid, otherName, otherPhoto){
+    if(!currentUser){ showToast('سجّل دخولك بجوجل عشان تراسل'); return; }
+    if(!otherUid || otherUid === currentUser.uid) return;
+    notifFull.classList.remove('show');
+    profileFull.classList.remove('show');
+    currentChatUid = otherUid;
+    chatView.classList.add('show');
+    chatAvatar.src = otherPhoto || '';
+    chatName.textContent = otherName || 'مستخدم';
+    chatStatus.textContent = '';
+    chatMessages.innerHTML = '<div id="chatEmpty">جاري تحميل المحادثة...</div>';
+
+    const { db, doc, setDoc, collection, query, orderBy, onSnapshot, serverTimestamp } = window.__lamha;
+    const convId = convIdFor(currentUser.uid, otherUid);
+
+    try{
+      await setDoc(doc(db, "conversations", convId), {
+        participants: [currentUser.uid, otherUid],
+        meta: {
+          [currentUser.uid]: { name: currentUser.displayName || '', photo: currentUser.photoURL || '' },
+          [otherUid]: { name: otherName || '', photo: otherPhoto || '' }
+        }
+      }, { merge:true });
+    }catch(err){ console.error(err); }
+
+    if(unsubChatPresence) unsubChatPresence();
+    unsubChatPresence = onSnapshot(doc(db, "users", otherUid), (snap)=>{
+      const online = snap.exists() && !!snap.data().online;
+      chatOnlineDot.classList.toggle('on', online);
+      chatStatus.textContent = online ? 'متصل الآن' : '';
+    }, (err)=> console.error(err));
+
+    if(unsubChatMessages) unsubChatMessages();
+    const mq = query(collection(db, "conversations", convId, "messages"), orderBy("createdAt", "asc"));
+    unsubChatMessages = onSnapshot(mq, (snap)=>{
+      const msgs = [];
+      snap.forEach(d=> msgs.push({ id:d.id, ...d.data() }));
+      if(msgs.length === 0){ chatMessages.innerHTML = '<div id="chatEmpty">ابدأ محادثتك الآن ✦</div>'; return; }
+      chatMessages.innerHTML = msgs.map(m=>{
+        const mine = m.fromUid === currentUser.uid;
+        return `<div class="msg-bubble ${mine ? 'msg-mine' : 'msg-theirs'}">${escapeHtml(m.text)}<div class="msg-time">${timeAgo(m.createdAt)}</div></div>`;
+      }).join('');
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, (err)=>{ console.error(err); chatMessages.innerHTML = '<div id="chatEmpty">تعذر تحميل الرسائل</div>'; });
+  }
+
+  chatBackBtn.addEventListener('click', ()=>{
+    chatView.classList.remove('show');
+    if(unsubChatMessages){ unsubChatMessages(); unsubChatMessages = null; }
+    if(unsubChatPresence){ unsubChatPresence(); unsubChatPresence = null; }
+    currentChatUid = null;
+  });
+
+  async function sendChatMessage(){
+    const text = chatInput.value.trim();
+    if(!text || !currentChatUid || !currentUser) return;
+    const { db, doc, collection, addDoc, setDoc, serverTimestamp } = window.__lamha;
+    const convId = convIdFor(currentUser.uid, currentChatUid);
+    chatInput.value = '';
+    try{
+      await addDoc(collection(db, "conversations", convId, "messages"), {
+        text, fromUid: currentUser.uid, createdAt: serverTimestamp()
+      });
+      await setDoc(doc(db, "conversations", convId), {
+        lastMessage: text, lastFrom: currentUser.uid, updatedAt: serverTimestamp()
+      }, { merge:true });
+      sendNotification(currentChatUid, { type:'message', fromUid: currentUser.uid, fromName: currentUser.displayName || 'مستخدم', fromPhoto: currentUser.photoURL || '', text, convId });
+    }catch(err){
+      console.error(err);
+      showToast('تعذر إرسال الرسالة');
+    }
+  }
+  chatSendBtn.addEventListener('click', sendChatMessage);
+  chatInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') sendChatMessage(); });
 
   initAuth();
 </script>
